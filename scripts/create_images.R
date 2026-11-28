@@ -3,6 +3,7 @@ library(galah)
 library(tidyverse)
 library(ggridges)
 library(showtext)
+library(grid)
 
 galah_config(atlas = "GBIF",
              email = Sys.getenv("GBIF_EMAIL"),
@@ -60,7 +61,7 @@ region_counts_tidied |>
                                  "#2364aa",
                                  "#90a955",
                                  "#540804",
-                                 "#ea8c55", 
+                                 "orange", 
                                  "#04395e",
                                  "#4f772d")) +
   coord_cartesian(clip = "off") +
@@ -95,7 +96,7 @@ roo_apple_counts |>
   ggplot(aes(x = count, 
              y = country)) +
   geom_density_ridges(scale = 2.5,
-                      fill = "#E9F1F5",
+                      fill = linearGradient(c("#19658f", "#E9F1F5"), group = FALSE),
                       colour = "#19658f",
                       linewidth = 0.1) +
   coord_cartesian(clip = "off") +
