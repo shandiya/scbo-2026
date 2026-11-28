@@ -1,0 +1,318 @@
+## {#reproducible-downloads data-menu-title="Reproducible downloads" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
+
+[Reproducible downloads]{.section-break}
+
+::: notes
+So far, this is useful for narrowing down a query - we've gone from all records everywhere to a species within spatial and temporal bounds. But often once you've gotten to this point, you need to actually download the data to run further analyses. 
+:::
+
+
+## Download data {#download data-menu-title="atlas_occurrences()" .wide-output}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| eval: false
+#| code-line-numbers: "|2-5|11|"
+
+library(galah)
+galah_config(atlas = "GBIF",
+             email = "<email>",
+             username = "<username>",
+             password = "<password>")
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  atlas_occurrences()
+
+```
+
+### Python 
+```{python}
+#| echo: true
+#| eval: false
+
+galah.galah_config(
+  atlas = "GBIF",
+  email = "<your-email>",
+  username = "<your-username>",
+  password = "<your-password>"
+)
+
+galah.atlas_occurrences(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", 
+             "country = NZ"]
+)
+
+```
+:::
+:::
+
+. . . 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| output-location: column-fragment
+
+penguin_occ |> 
+  print()
+
+```
+![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
+:::
+
+::: notes
+We can do this by making just two changes to the code we've already written. Firstly, GBIF requires you to have an account with them and to login before you can download records - this is true even if you're using the website. You can add these credentials to galah_config, and the second change is to switch from atlas_counts to atlas_occurrences. The output is a bit truncated, but if you look at the top line here it's returned 9,000-off rows and 50 columns.
+:::
+
+
+## Select fields {#select data-menu-title="select" .wide-output}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| eval: false
+#| code-line-numbers: "|11-14|15|"
+
+library(galah)
+galah_config(atlas = "GBIF",
+             email = "<email>",
+             username = "<username>",
+             password = "<password>")
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  select(year, 
+         stateProvince, 
+         decimalLatitude, 
+         decimalLongitude) |> 
+  atlas_occurrences()
+
+```
+
+### Python 
+```{python}
+#| echo: true
+#| eval: false
+
+galah.galah_config(
+  atlas = "GBIF",
+  email = "<your-email>",
+  username = "<your-username>",
+  password = "<your-password>"
+)
+
+galah.atlas_occurrences(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", 
+              "country = NZ"],
+    fields=["year", 
+            "stateProvince", 
+            "decimalLatitude", 
+            "decimalLongitude"]
+)
+
+```
+:::
+:::
+
+. . . 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| output-location: column-fragment
+
+penguin_occ |> 
+  select(year, 
+         stateProvince, 
+         decimalLatitude, 
+         decimalLongitude) |> 
+  print()
+
+```
+![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
+:::
+
+::: notes
+It's often not necessary to download everything - 50 columns is a lot of information! select() lets you choose which fields are included in the download. Here, I've asked for just the year, state/province, and spatial coordinates. 
+
+One of the key reasons to use galah is reproducibility. Having this code is a great first step towards that, because anyone can take this and re-run it. 
+:::
+
+
+## Mint DOI {#DOI  data-menu-title="DOI"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| eval: false
+#| code-line-numbers: "|15|"
+
+library(galah)
+galah_config(atlas = "GBIF",
+             email = "<email>",
+             username = "<username>",
+             password = "<password>")
+
+penguin_occ <- galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  select(year, 
+         stateProvince, 
+         decimalLatitude, 
+         decimalLongitude) |> 
+  atlas_occurrences(mint_doi = TRUE)
+
+```
+
+### Python 
+```{python}
+#| echo: true
+#| eval: false
+
+galah.galah_config(
+  atlas = "GBIF",
+  email = "<your-email>",
+  username = "<your-username>",
+  password = "<your-password>"
+)
+
+galah.atlas_occurrences(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", 
+              "country = NZ"],
+    fields=["year", 
+            "stateProvince", 
+            "decimalLatitude", 
+            "decimalLongitude"],
+    mint_doi=True
+)
+
+```
+:::
+:::
+:::
+
+::: notes
+But wait, there's more! With every download, you have the option to also mint a DOI, just by including this line here. This might seem unnecessary—after all, you can just give someone this code to run. But living atlases are constantly ingesting data, so running the exact same query two days in a row may produce completely different results. So having a DOI isn't just about giving someone else the ability to reproduce your results—it lets you yourself reproduce your results at a different point in time. 
+:::
+
+
+## Reproducibility: citation {#citation  data-menu-title="citation"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| echo: true
+#| message: true
+#| output-location: fragment
+
+atlas_citation(penguin_occ)
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+
+```
+:::
+:::
+:::
+
+::: notes
+Running atlas_citation on the data you've just downloaded prints the DOI and provides suggestions for how you can cite both the data and the package. This means we have a persistent link to the data download. 
+:::
+
+
+## Reproducibility: metadata {#metadata data-menu-title="metadata"}
+
+![](images/doi_gbif_recording.mov){fig-align="center"}
+
+::: notes
+Copy-pasting the DOI into your browser takes you to the GBIF website, where you're provided with some metadata about the download. There's a list of filters you applied, and a breakdown of data providers who contributed to the dataset. 
+:::
+
+
+## Reproducibility: re-download data {#download-again data-menu-title="download again" .wide-output}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| eval: false
+#| code-line-numbers: "|8|"
+
+library(galah)
+galah_config(atlas = "GBIF",
+             email = "<email>",
+             username = "<username>",
+             password = "<password>")
+
+galah_call() |> 
+  filter(doi == "doi.org/10.15468/dl.9hzp9r") |> 
+  atlas_occurrences()
+
+```
+
+### Python 
+```{python}
+#| echo: true
+#| eval: false
+
+galah.atlas_occurrences(
+    filters=["doi = doi.org/10.15468/dl.9hzp9r"]
+)
+
+```
+:::
+:::
+
+. . . 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| output-location: column-fragment
+
+penguin_occ |> 
+  print()
+
+```
+:::
+
+::: notes
+And, if for some reason you need to download the exact same dataset again, you can  do this by passing in the DOI as a filter—this downloads exactly the same data again 
+:::

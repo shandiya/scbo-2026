@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-e21500bb30e7ce080c64316834ee3be8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <title>ALA</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #767676;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #767676;  padding-left: 4px; }
+    div.sourceCode
+      { color: #545454; background-color: #fefefe; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #545454; } /* Normal */
+    code span.al { color: #7928a1; } /* Alert */
+    code span.an { color: #696969; } /* Annotation */
+    code span.at { color: #a55a00; } /* Attribute */
+    code span.bn { color: #7928a1; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #d91e18; } /* ControlFlow */
+    code span.ch { color: #008000; } /* Char */
+    code span.cn { color: #d91e18; } /* Constant */
+    code span.co { color: #696969; } /* Comment */
+    code span.cv { color: #696969; font-style: italic; } /* CommentVar */
+    code span.do { color: #696969; font-style: italic; } /* Documentation */
+    code span.dt { color: #7928a1; } /* DataType */
+    code span.dv { color: #7928a1; } /* DecVal */
+    code span.er { color: #7928a1; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #a55a00; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #696969; } /* Information */
+    code span.kw { color: #d91e18; } /* Keyword */
+    code span.op { color: #00769e; } /* Operator */
+    code span.ot { color: #d91e18; } /* Other */
+    code span.pp { color: #7928a1; } /* Preprocessor */
+    code span.sc { color: #00769e; } /* SpecialChar */
+    code span.ss { color: #008000; } /* SpecialString */
+    code span.st { color: #008000; } /* String */
+    code span.va { color: #a55a00; } /* Variable */
+    code span.vs { color: #008000; } /* VerbatimString */
+    code span.wa { color: #696969; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-cbbea02dd00ecefed7c6e2d290d654da.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="title" class="slide level2" data-menu-title="Title" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="title">Accessing biodiversity data from the GBIF <br> node network using <span class="code" data-font-size="0.5em;">galah</span></span> <span class="subtitle">Shandiya Balasubramaniam <br> <i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span></span></p>
+<p><img data-src="images/title.png" class="absolute" style="bottom: 0px; right: 0px; "> <img data-src="images/logo_white.png" class="absolute" style="top: 350px; left: 0px; width: 30%; "></p>
+</section>
+<section id="acknowledgement" class="slide level2" data-menu-title="Acknowledgement" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="acknowledgement">I acknowledge the Traditional Owners of the lands on which I live and work, the Wurundjeri people of the Kulin Nation. I pay my respects to Elders past and present. I recognise the spiritual and cultural significance of land, water, and all that is in the environment to Traditional Owners, and their continuing connection to Country.</span></p>
+<p><img data-src="images/acknowledgement.png" class="absolute" style="bottom: 10px; width: 1500px; "></p>
+</section>
+<section id="gbif" class="slide level2" data-menu-title="GBIF" data-background-image="images/gbif_transparent.png" data-background-size="contain">
+<h2>GBIF</h2>
+<div class="footer">
+<p><a href="https://www.gbif.org/" class="footer">gbif.org</a></p>
+</div>
+<aside class="notes">
+<p>A theme that’s run through the session today is the importance of accessible biodiversity data for ecological, evolutionary, and conservation research. GBIF is the world’s largest open biodiversity database, with just under 4 billion occurrence records derived from many different sources around the world, ranging from museum specimens collected in the 17th century to smartphone photos taken this week. All these disparate datasets are harmonised through the use of a data standard, and these data are routinely used in peer reviewed publications, reports, analyses, and policy documents.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="open-data" class="slide level2" data-menu-title="Open data and code" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="section-break">Open data <em>and</em> code</span></p>
+<aside class="notes">
+<p>Open data is a critical step towards making research more transparent and reproducible, but it’s not enough to ensure best practice. Without access to the code used to process data, and the ability to link specific datasets to analyses, reproducing results remains difficult and is often impossible. And this is especially important for projects that are maintained on an ongoing basis or will potentially be scaled over time.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="galah" class="slide level2" data-menu-title="{galah}" data-background-color="#FDEFF5">
+<h2></h2>
+<div class="columns v-center-container-tall">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:30%;">
+<p><img data-src="images/logo_galah.png"></p>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:55%;">
+<p><span class="pink"><span class="code">galah</span> is an interface to biodiversity data hosted by GBIF and other living atlases</span></p>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<div class="footer">
+<p><a href="https://galah.ala.org.au" class="footer">galah.ala.org.au</a></p>
+</div>
+<aside class="notes">
+<p>Today I’d like to talk to you about galah, which was built to address these issues. galah is a software package that acts as a programmatic interface to the biodiversity data hosted by GBIF and other living atlases. It currently interfaces with 10 institutions, and for today I’ll just be focussing on GBIF.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="overview" class="slide level2" data-menu-title="Overview" data-background-color="#FDEFF5">
+<h2></h2>
+<div class="columns v-center-container-tall">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:30%;">
+<p><img data-src="images/logo_galah.png"></p>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:55%;">
+<p><span class="pink">• Exploratory data analysis<br>
+• Reproducible downloads<br>
+• Lookup functions</span></p>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<div class="footer">
+<p><a href="https://galah.ala.org.au" class="footer">galah.ala.org.au</a></p>
+</div>
+<aside class="notes">
+<p>I’m going to talk about using galah for exploratory analysis of GBIF data, downloading data reproducibly, and looking up other pieces of information from living atlases, beyond just occurrence records.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="EDA" class="slide level2" data-menu-title="EDA" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="section-break">Exploratory data analysis</span></p>
+<aside class="notes">
+<p>This is the sort of introductory thing that you do with data when you’re first looking at it—filtering out different elements, or grouping and faceting to explore different aspects of the data.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="counts" class="slide level2" data-menu-title="atlas_counts()">
+<h2>Summary of counts</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">R</a></li><li><a href="#tabset-1-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-code-line-numbers="|1-2|4|5|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb1-3"><a href="" aria-label="3"></a></span>
+<span id="cb1-4"><a href="" aria-label="4"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="" aria-label="5"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+       count
+       &lt;dbl&gt;
+1 3910806774</code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> galah</span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(atlas <span class="op">=</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>galah is implemented in both R and python; I’ll focus on the R here but if you prefer working in python, you can switch tabs to look at the code. The slides are available online.</p>
+<p>We start by loading the package, and the default setting is to query the Atlas of Living Australia. We’ll change this to query GBIF instead in galah_config.</p>
+<p>The first line of every query starts with galah_call(), which creates a data request, and then we specify what we want - in this case, counts</p>
+<p>And just like that, we’re told that GBIF has just under 4 billion records. But we’re not usually after everything, everywhere, all at once, so we’ll add a few more filters to this.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="identify" class="slide level2" data-menu-title="identify()">
+<h2>Taxonomic filters</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">R</a></li><li><a href="#tabset-2-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" data-code-line-numbers="|5|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb4-3"><a href="" aria-label="3"></a></span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb4-5"><a href="" aria-label="5"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-6"><a href="" aria-label="6"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+   count
+   &lt;int&gt;
+1 564756</code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> galah</span>
+<span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(atlas <span class="op">=</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts(taxa <span class="op">=</span> <span class="st">"eudyptula minor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="images/penguin_single.png" class="absolute" style="bottom: 70px; right: 100px; height: 175px; "></p>
+</div></div>
+<aside class="notes">
+<p>We can add a taxonomic filter using identify()—here I’ve got the scientific name for kororā little penguin. About half a million records in GBIF.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="filter" class="slide level2" data-menu-title="filter()">
+<h2>Spatial and temporal filters</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-3" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-3-1">R</a></li><li><a href="#tabset-3-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" data-code-line-numbers="|6-7|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb7-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb7-3"><a href="" aria-label="3"></a></span>
+<span id="cb7-4"><a href="" aria-label="4"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-5"><a href="" aria-label="5"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-6"><a href="" aria-label="6"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb7-7"><a href="" aria-label="7"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-8"><a href="" aria-label="8"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  count
+  &lt;int&gt;
+1  9526</code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> galah</span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(atlas <span class="op">=</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts(</span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, <span class="st">"country = NZ"</span>]</span>
+<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="images/penguins_three.png" class="absolute" style="bottom: 0px; right: 100px; height: 310px; "></p>
+</div></div>
+<aside class="notes">
+<p>We can also add spatial and temporal filters to make this even more specific. I’ve now restricted it to records from Aotearoa New Zealand since 2020. 9,000-odd records. But we can get even more granular…</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="group" class="slide level2" data-menu-title="group_by()">
+<h2>Grouped counts</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-4" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-4-1">R</a></li><li><a href="#tabset-4-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" data-code-line-numbers="|8|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb10-3"><a href="" aria-label="3"></a></span>
+<span id="cb10-4"><a href="" aria-label="4"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb10-5"><a href="" aria-label="5"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-6"><a href="" aria-label="6"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb10-7"><a href="" aria-label="7"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-8"><a href="" aria-label="8"></a>  <span class="fu">group_by</span>(year, stateProvince) <span class="sc">|&gt;</span> </span>
+<span id="cb10-9"><a href="" aria-label="9"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 114 × 3
+   year  stateProvince   count
+   &lt;chr&gt; &lt;chr&gt;           &lt;int&gt;
+ 1 2025  Southland         471
+ 2 2025  Otago             393
+ 3 2025  Auckland          351
+ 4 2025  Canterbury        157
+ 5 2025  Wellington        142
+ 6 2025  Marlborough       136
+ 7 2025  Northland         102
+ 8 2025  Taranaki           80
+ 9 2025  Chatham Islands    51
+10 2025  Waikato            38
+# ℹ 104 more rows</code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> galah</span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(atlas <span class="op">=</span> <span class="st">"GBIF"</span>)</span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts(</span>
+<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, <span class="st">"country = NZ"</span>],</span>
+<span id="cb12-7"><a href="" aria-hidden="true" tabindex="-1"></a>    group_by<span class="op">=</span>[<span class="st">"year"</span>,<span class="st">"datasetName"</span>]</span>
+<span id="cb12-8"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="images/penguin_flappy.png" class="absolute" style="left: 100px; bottom: 50px; height: 175px; "></p>
+</div></div>
+<aside class="notes">
+<p>… we can facet this by state or province and year—using group_by, we now have counts of kororā for each year since 2020 and in each state or province in Aotearoa.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reproducible-downloads" class="slide level2" data-menu-title="Reproducible downloads" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="section-break">Reproducible downloads</span></p>
+<aside class="notes">
+<p>So far, this is useful for narrowing down a query - we’ve gone from all records everywhere to a species within spatial and temporal bounds. But often once you’ve gotten to this point, you need to actually download the data to run further analyses.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="download" class="slide level2 wide-output" data-menu-title="atlas_occurrences()">
+<h2>Download data</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-5" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-5-1">R</a></li><li><a href="#tabset-5-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-code-line-numbers="|2-5|11|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb13-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb13-3"><a href="" aria-label="3"></a>             <span class="at">email =</span> <span class="st">"&lt;email&gt;"</span>,</span>
+<span id="cb13-4"><a href="" aria-label="4"></a>             <span class="at">username =</span> <span class="st">"&lt;username&gt;"</span>,</span>
+<span id="cb13-5"><a href="" aria-label="5"></a>             <span class="at">password =</span> <span class="st">"&lt;password&gt;"</span>)</span>
+<span id="cb13-6"><a href="" aria-label="6"></a></span>
+<span id="cb13-7"><a href="" aria-label="7"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb13-8"><a href="" aria-label="8"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-9"><a href="" aria-label="9"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb13-10"><a href="" aria-label="10"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-11"><a href="" aria-label="11"></a>  <span class="fu">atlas_occurrences</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(</span>
+<span id="cb14-2"><a href="" aria-hidden="true" tabindex="-1"></a>  atlas <span class="op">=</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb14-3"><a href="" aria-hidden="true" tabindex="-1"></a>  email <span class="op">=</span> <span class="st">"&lt;your-email&gt;"</span>,</span>
+<span id="cb14-4"><a href="" aria-hidden="true" tabindex="-1"></a>  username <span class="op">=</span> <span class="st">"&lt;your-username&gt;"</span>,</span>
+<span id="cb14-5"><a href="" aria-hidden="true" tabindex="-1"></a>  password <span class="op">=</span> <span class="st">"&lt;your-password&gt;"</span></span>
+<span id="cb14-6"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_occurrences(</span>
+<span id="cb14-9"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb14-10"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, </span>
+<span id="cb14-11"><a href="" aria-hidden="true" tabindex="-1"></a>             <span class="st">"country = NZ"</span>]</span>
+<span id="cb14-12"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9,502 × 50
+       gbifID datasetKey    occurrenceID kingdom phylum class order family genus
+        &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;        &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;
+ 1 6907719661 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 2 6907700347 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 3 6907661806 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 4 6907633396 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 5 6907631647 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 6 6907523893 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 7 6907442682 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 8 6907204861 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 9 6907204636 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+10 6907203453 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+# ℹ 9,492 more rows
+# ℹ 41 more variables: species &lt;chr&gt;, infraspecificEpithet &lt;chr&gt;,
+#   taxonRank &lt;chr&gt;, scientificName &lt;chr&gt;, verbatimScientificName &lt;chr&gt;,
+#   verbatimScientificNameAuthorship &lt;chr&gt;, countryCode &lt;chr&gt;, locality &lt;chr&gt;,
+#   stateProvince &lt;chr&gt;, occurrenceStatus &lt;chr&gt;, individualCount &lt;dbl&gt;,
+#   publishingOrgKey &lt;chr&gt;, decimalLatitude &lt;dbl&gt;, decimalLongitude &lt;dbl&gt;,
+#   coordinateUncertaintyInMeters &lt;dbl&gt;, coordinatePrecision &lt;lgl&gt;, …</code></pre>
+</div>
+</div><p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p></div>
+</div>
+<aside class="notes">
+<p>We can do this by making just two changes to the code we’ve already written. Firstly, GBIF requires you to have an account with them and to login before you can download records - this is true even if you’re using the website. You can add these credentials to galah_config, and the second change is to switch from atlas_counts to atlas_occurrences. The output is a bit truncated, but if you look at the top line here it’s returned 9,000-off rows and 50 columns.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="select" class="slide level2 wide-output" data-menu-title="select">
+<h2>Select fields</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-6" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-6-1">R</a></li><li><a href="#tabset-6-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" data-code-line-numbers="|11-14|15|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb16-3"><a href="" aria-label="3"></a>             <span class="at">email =</span> <span class="st">"&lt;email&gt;"</span>,</span>
+<span id="cb16-4"><a href="" aria-label="4"></a>             <span class="at">username =</span> <span class="st">"&lt;username&gt;"</span>,</span>
+<span id="cb16-5"><a href="" aria-label="5"></a>             <span class="at">password =</span> <span class="st">"&lt;password&gt;"</span>)</span>
+<span id="cb16-6"><a href="" aria-label="6"></a></span>
+<span id="cb16-7"><a href="" aria-label="7"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb16-8"><a href="" aria-label="8"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb16-9"><a href="" aria-label="9"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb16-10"><a href="" aria-label="10"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb16-11"><a href="" aria-label="11"></a>  <span class="fu">select</span>(year, </span>
+<span id="cb16-12"><a href="" aria-label="12"></a>         stateProvince, </span>
+<span id="cb16-13"><a href="" aria-label="13"></a>         decimalLatitude, </span>
+<span id="cb16-14"><a href="" aria-label="14"></a>         decimalLongitude) <span class="sc">|&gt;</span> </span>
+<span id="cb16-15"><a href="" aria-label="15"></a>  <span class="fu">atlas_occurrences</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-6-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(</span>
+<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>  atlas <span class="op">=</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>  email <span class="op">=</span> <span class="st">"&lt;your-email&gt;"</span>,</span>
+<span id="cb17-4"><a href="" aria-hidden="true" tabindex="-1"></a>  username <span class="op">=</span> <span class="st">"&lt;your-username&gt;"</span>,</span>
+<span id="cb17-5"><a href="" aria-hidden="true" tabindex="-1"></a>  password <span class="op">=</span> <span class="st">"&lt;your-password&gt;"</span></span>
+<span id="cb17-6"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_occurrences(</span>
+<span id="cb17-9"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb17-10"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, </span>
+<span id="cb17-11"><a href="" aria-hidden="true" tabindex="-1"></a>              <span class="st">"country = NZ"</span>],</span>
+<span id="cb17-12"><a href="" aria-hidden="true" tabindex="-1"></a>    fields<span class="op">=</span>[<span class="st">"year"</span>, </span>
+<span id="cb17-13"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"stateProvince"</span>, </span>
+<span id="cb17-14"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"decimalLatitude"</span>, </span>
+<span id="cb17-15"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"decimalLongitude"</span>]</span>
+<span id="cb17-16"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9,502 × 4
+    year stateProvince decimalLatitude decimalLongitude
+   &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt;            &lt;dbl&gt;
+ 1  2026 Auckland                -36.2             175.
+ 2  2026 Auckland                -36.9             175.
+ 3  2026 Marlborough             -41.2             174.
+ 4  2026 Taranaki                -39.1             174.
+ 5  2026 Canterbury              -42.5             174.
+ 6  2026 Taranaki                -39.1             174.
+ 7  2023 Southland               -46.9             168.
+ 8  2026 Auckland                -36.7             175.
+ 9  2026 Taranaki                -38.9             174.
+10  2026 Wellington              -41.3             175.
+# ℹ 9,492 more rows</code></pre>
+</div>
+</div><p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p></div>
+</div>
+<aside class="notes">
+<p>It’s often not necessary to download everything - 50 columns is a lot of information! select() lets you choose which fields are included in the download. Here, I’ve asked for just the year, state/province, and spatial coordinates.</p>
+<p>One of the key reasons to use galah is reproducibility. Having this code is a great first step towards that, because anyone can take this and re-run it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="DOI" class="slide level2" data-menu-title="DOI">
+<h2>Mint DOI</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-7" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-7-1">R</a></li><li><a href="#tabset-7-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-7-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" data-code-line-numbers="|15|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb19-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb19-3"><a href="" aria-label="3"></a>             <span class="at">email =</span> <span class="st">"&lt;email&gt;"</span>,</span>
+<span id="cb19-4"><a href="" aria-label="4"></a>             <span class="at">username =</span> <span class="st">"&lt;username&gt;"</span>,</span>
+<span id="cb19-5"><a href="" aria-label="5"></a>             <span class="at">password =</span> <span class="st">"&lt;password&gt;"</span>)</span>
+<span id="cb19-6"><a href="" aria-label="6"></a></span>
+<span id="cb19-7"><a href="" aria-label="7"></a>penguin_occ <span class="ot">&lt;-</span> <span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb19-8"><a href="" aria-label="8"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb19-9"><a href="" aria-label="9"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb19-10"><a href="" aria-label="10"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb19-11"><a href="" aria-label="11"></a>  <span class="fu">select</span>(year, </span>
+<span id="cb19-12"><a href="" aria-label="12"></a>         stateProvince, </span>
+<span id="cb19-13"><a href="" aria-label="13"></a>         decimalLatitude, </span>
+<span id="cb19-14"><a href="" aria-label="14"></a>         decimalLongitude) <span class="sc">|&gt;</span> </span>
+<span id="cb19-15"><a href="" aria-label="15"></a>  <span class="fu">atlas_occurrences</span>(<span class="at">mint_doi =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-7-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.galah_config(</span>
+<span id="cb20-2"><a href="" aria-hidden="true" tabindex="-1"></a>  atlas <span class="op">=</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb20-3"><a href="" aria-hidden="true" tabindex="-1"></a>  email <span class="op">=</span> <span class="st">"&lt;your-email&gt;"</span>,</span>
+<span id="cb20-4"><a href="" aria-hidden="true" tabindex="-1"></a>  username <span class="op">=</span> <span class="st">"&lt;your-username&gt;"</span>,</span>
+<span id="cb20-5"><a href="" aria-hidden="true" tabindex="-1"></a>  password <span class="op">=</span> <span class="st">"&lt;your-password&gt;"</span></span>
+<span id="cb20-6"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_occurrences(</span>
+<span id="cb20-9"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb20-10"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, </span>
+<span id="cb20-11"><a href="" aria-hidden="true" tabindex="-1"></a>              <span class="st">"country = NZ"</span>],</span>
+<span id="cb20-12"><a href="" aria-hidden="true" tabindex="-1"></a>    fields<span class="op">=</span>[<span class="st">"year"</span>, </span>
+<span id="cb20-13"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"stateProvince"</span>, </span>
+<span id="cb20-14"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"decimalLatitude"</span>, </span>
+<span id="cb20-15"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="st">"decimalLongitude"</span>],</span>
+<span id="cb20-16"><a href="" aria-hidden="true" tabindex="-1"></a>    mint_doi<span class="op">=</span><span class="va">True</span></span>
+<span id="cb20-17"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>But wait, there’s more! With every download, you have the option to also mint a DOI, just by including this line here. This might seem unnecessary—after all, you can just give someone this code to run. But living atlases are constantly ingesting data, so running the exact same query two days in a row may produce completely different results. So having a DOI isn’t just about giving someone else the ability to reproduce your results—it lets you yourself reproduce your results at a different point in time.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="citation" class="slide level2" data-menu-title="citation">
+<h2>Reproducibility: citation</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-8" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-8-1">R</a></li><li><a href="#tabset-8-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-8-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">atlas_citation</span>(penguin_occ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell fragment">
+<div class="cell-output cell-output-stderr">
+<pre><code>The citation for this dataset is:
+
+GBIF.org (28 November 2026) GBIF Occurrence Download
+https://doi.org/10.15468/dl.9hzp9r
+
+Please consider citing R &amp; galah, in addition to your dataset:
+
+R Core Team (2026). _R: A Language and Environment for Statistical Computing_.
+R Foundation for Statistical Computing, Vienna, Austria. doi:10.32614/R.manuals
+&lt;https://doi.org/10.32614/R.manuals&gt;. &lt;https://www.R-project.org/&gt;.
+
+Westgate M, Kellie D, Stevenson M &amp; Newman P (2025): _galah: Biodiversity Data
+from the GBIF Node Network_. R package version 2.4.0 doi:
+10.32614/CRAN.package.galah</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-8-2">
+
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>Running atlas_citation on the data you’ve just downloaded prints the DOI and provides suggestions for how you can cite both the data and the package. This means we have a persistent link to the data download.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="metadata" class="slide level2" data-menu-title="metadata">
+<h2>Reproducibility: metadata</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="images/doi_gbif_recording.mov" class="quarto-figure quarto-figure-center" controls=""><a href="images/doi_gbif_recording.mov">Video</a></video></p>
+</figure>
+</div>
+<aside class="notes">
+<p>Copy-pasting the DOI into your browser takes you to the GBIF website, where you’re provided with some metadata about the download. There’s a list of filters you applied, and a breakdown of data providers who contributed to the dataset.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="download-again" class="slide level2 wide-output" data-menu-title="download again">
+<h2>Reproducibility: re-download data</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-9" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-9-1">R</a></li><li><a href="#tabset-9-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-9-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" data-code-line-numbers="|8|"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="" aria-label="1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb23-2"><a href="" aria-label="2"></a><span class="fu">galah_config</span>(<span class="at">atlas =</span> <span class="st">"GBIF"</span>,</span>
+<span id="cb23-3"><a href="" aria-label="3"></a>             <span class="at">email =</span> <span class="st">"&lt;email&gt;"</span>,</span>
+<span id="cb23-4"><a href="" aria-label="4"></a>             <span class="at">username =</span> <span class="st">"&lt;username&gt;"</span>,</span>
+<span id="cb23-5"><a href="" aria-label="5"></a>             <span class="at">password =</span> <span class="st">"&lt;password&gt;"</span>)</span>
+<span id="cb23-6"><a href="" aria-label="6"></a></span>
+<span id="cb23-7"><a href="" aria-label="7"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb23-8"><a href="" aria-label="8"></a>  <span class="fu">filter</span>(doi <span class="sc">==</span> <span class="st">"doi.org/10.15468/dl.9hzp9r"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb23-9"><a href="" aria-label="9"></a>  <span class="fu">atlas_occurrences</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-9-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_occurrences(</span>
+<span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"doi = doi.org/10.15468/dl.9hzp9r"</span>]</span>
+<span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9,502 × 50
+       gbifID datasetKey    occurrenceID kingdom phylum class order family genus
+        &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;        &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;
+ 1 6907719661 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 2 6907700347 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 3 6907661806 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 4 6907633396 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 5 6907631647 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 6 6907523893 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 7 6907442682 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 8 6907204861 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+ 9 6907204636 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+10 6907203453 50c9509d-22c… https://www… Animal… Chord… Aves  Sphe… Sphen… Eudy…
+# ℹ 9,492 more rows
+# ℹ 41 more variables: species &lt;chr&gt;, infraspecificEpithet &lt;chr&gt;,
+#   taxonRank &lt;chr&gt;, scientificName &lt;chr&gt;, verbatimScientificName &lt;chr&gt;,
+#   verbatimScientificNameAuthorship &lt;chr&gt;, countryCode &lt;chr&gt;, locality &lt;chr&gt;,
+#   stateProvince &lt;chr&gt;, occurrenceStatus &lt;chr&gt;, individualCount &lt;dbl&gt;,
+#   publishingOrgKey &lt;chr&gt;, decimalLatitude &lt;dbl&gt;, decimalLongitude &lt;dbl&gt;,
+#   coordinateUncertaintyInMeters &lt;dbl&gt;, coordinatePrecision &lt;lgl&gt;, …</code></pre>
+</div>
+</div></div>
+</div>
+<aside class="notes">
+<p>And, if for some reason you need to download the exact same dataset again, you can do this by passing in the DOI as a filter—this downloads exactly the same data again</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lookup-functions" class="slide level2" data-menu-title="Lookup functions" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<p><span class="section-break">Lookup functions</span></p>
+<aside class="notes">
+<p>In this last section, I’ll describe a couple of lookup functions that are included in galah. Living atlases store a huge amount of information, above and beyond the occurrence records that everybody’s familiar with.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="show-and-search" class="slide level2" data-menu-title="Show and search">
+<h2>Lookup: <span class="code smaller">show_all(), search_all()</span></h2>
+<div class="columns v-center-container">
+<div class="column" style="width:50%;">
+<div class="panel-tabset">
+<ul id="tabset-10" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-10-1">R</a></li><li><a href="#tabset-10-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-10-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb26-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identify</span>(<span class="st">"eudyptula minor"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb26-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"NZ"</span>,</span>
+<span id="cb26-4"><a href="" aria-hidden="true" tabindex="-1"></a>         year <span class="sc">&gt;=</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb26-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, stateProvince) <span class="sc">|&gt;</span> </span>
+<span id="cb26-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-10-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts(</span>
+<span id="cb27-2"><a href="" aria-hidden="true" tabindex="-1"></a>    taxa<span class="op">=</span><span class="st">"eudyptula minor"</span>,</span>
+<span id="cb27-3"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"year &gt;= 2020"</span>, <span class="st">"country = NZ"</span>],</span>
+<span id="cb27-4"><a href="" aria-hidden="true" tabindex="-1"></a>    group_by<span class="op">=</span>[<span class="st">"year"</span>,<span class="st">"datasetName"</span>]</span>
+<span id="cb27-5"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>One way to explore this information is using the show_all() and search_all() lookup functions in galah. They both do what the names suggest: search_all() searches for specific options, and show_all() shows all the available options.</p>
+<p>I’ll explain using this example from earlier. Looking at this, it’s pretty easy to figure out what the filters are doing: country = NZ is self explanatory, stateProvince is exactly what it sounds like, a list of states and provinces. But when you’re putting this together, how would you know that country should be specified using the two letter codes instead of spelling out the whole word? How do you know that the field stateProvince is called stateProvince? This is where the lookup functions come in.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="show-all-fields" class="slide level2" data-menu-title="show_all(fields)">
+<h2>How many fields could there possibly be?</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:50%;">
+<div class="panel-tabset">
+<ul id="tabset-11" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-11-1">R</a></li><li><a href="#tabset-11-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-11-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">show_all</span>(fields)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 282 × 3
+   id                    description                                    type  
+   &lt;chr&gt;                 &lt;chr&gt;                                          &lt;chr&gt; 
+ 1 accessRights          http://purl.org/dc/terms/accessRights          fields
+ 2 bibliographicCitation http://purl.org/dc/terms/bibliographicCitation fields
+ 3 language              http://purl.org/dc/terms/language              fields
+ 4 license               http://purl.org/dc/terms/license               fields
+ 5 modified              http://purl.org/dc/terms/modified              fields
+ 6 publisher             http://purl.org/dc/terms/publisher             fields
+ 7 references            http://purl.org/dc/terms/references            fields
+ 8 rightsHolder          http://purl.org/dc/terms/rightsHolder          fields
+ 9 type                  http://purl.org/dc/terms/type                  fields
+10 day                   http://rs.tdwg.org/dwc/terms/day               fields
+# ℹ 272 more rows</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-11-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.show_all(fields<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>When you’re first getting started, it can be useful to run show_all(fields). This gives you the complete list of fields, so you can get a sense of the sorts of filters that you can apply. So fields like year and stateProvince, which we used in the earlier example, will show up on this list.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="search-fields" class="slide level2" data-menu-title="search_fields()">
+<h2>What’s that field called again?</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:50%;">
+<div class="panel-tabset">
+<ul id="tabset-12" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-12-1">R</a></li><li><a href="#tabset-12-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-12-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">search_fields</span>(<span class="st">"state"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  id            description                                type  
+  &lt;chr&gt;         &lt;chr&gt;                                      &lt;chr&gt; 
+1 stateProvince http://rs.tdwg.org/dwc/terms/stateProvince fields</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-12-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_all(fields<span class="op">=</span><span class="st">'state'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>If you already have a sense of what you’re after, you can run a search function instead. Previously we grouped by states and provinces. To find out what that field is called, we can tell galah that we want to search for this term in all the fields, and galah outputs all the possible matches to your search term.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="search-taxa" class="slide level2" data-menu-title="search_taxa()">
+<h2>What’s in a name?</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:50%;">
+<div class="panel-tabset">
+<ul id="tabset-13" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-13-1">R</a></li><li><a href="#tabset-13-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-13-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">search_taxa</span>(<span class="st">"Eudyptula minor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 15
+  search_term     taxon_key canonical_name  status   rank  match_type confidence
+  &lt;chr&gt;           &lt;chr&gt;     &lt;chr&gt;           &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;           &lt;int&gt;
+1 Eudyptula minor 6H8KC     Eudyptula minor ACCEPTED SPEC… EXACT              99
+# ℹ 8 more variables: time_taken &lt;int&gt;, kingdom &lt;chr&gt;, phylum &lt;chr&gt;,
+#   class &lt;chr&gt;, order &lt;chr&gt;, family &lt;chr&gt;, genus &lt;chr&gt;, species &lt;chr&gt;</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-13-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_taxa(taxa<span class="op">=</span><span class="st">''</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="images/penguin_flappy_left.png" class="absolute" style="bottom: 50px; right: 100px; height: 175px; "></p>
+</div></div>
+<aside class="notes">
+<p>search_taxa allows you to check that a taxonomic name is correct before you try to download data. This is often a useful check to run beforehand because taxonomy is constantly being updated, and what you think something is called might not be the same name GBIF uses for it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="combined" class="slide level2" data-menu-title="Combined">
+<h2>Combine search_* and show_*</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-14" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-14-1">R</a></li><li><a href="#tabset-14-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-14-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">search_fields</span>(<span class="st">"basisOfRecord"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb37-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_values</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 1
+  basisOfRecord      
+  &lt;chr&gt;              
+1 HUMAN_OBSERVATION  
+2 PRESERVED_SPECIMEN 
+3 MATERIAL_SAMPLE    
+4 MACHINE_OBSERVATION
+5 OCCURRENCE         
+6 OBSERVATION        
+7 FOSSIL_SPECIMEN    
+8 MATERIAL_CITATION  
+9 LIVING_SPECIMEN    </code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-14-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_values(field<span class="op">=</span><span class="st">'basisOfRecord'</span>,value<span class="op">=</span><span class="st">'OBS'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>And lastly, these functions can be used in combination, to search for a field name and then show all the possible values within that field. GBIF stores information about types of observations in a field named basisOfRecord - we can search for that field and show all the possible values within.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="combined2" class="slide level2 narrow-output" data-menu-title="basisOfRecord">
+<h2>Combine search_* and show_*</h2>
+<div class="columns v-center-container">
+<div class="column" style="width:100%;">
+<div class="panel-tabset">
+<ul id="tabset-15" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-15-1">R</a></li><li><a href="#tabset-15-2">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-15-1">
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb40-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">galah_filter</span>(basisOfRecord <span class="sc">==</span> <span class="st">"PRESERVED_SPECIMEN"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb40-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">atlas_counts</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column fragment">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+      count
+      &lt;int&gt;
+1 289786839</code></pre>
+</div>
+</div></div>
+</div>
+<div id="tabset-15-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.atlas_counts(</span>
+<span id="cb42-2"><a href="" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>[<span class="st">"basisOfRecord = PRESERVED_SPECIMEN"</span>]</span>
+<span id="cb42-3"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>This information can then be used in a filter, in exactly the same way as we would apply any other filter.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="summary-1" class="slide level2" data-menu-title="Summary 1" data-background-color="#FDEFF5" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"></h2>
+<div class="columns v-center-container-tall">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:30%;">
+<p><img data-src="images/logo_galah.png"></p>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:55%;">
+<p><span class="pink"><span class="code">galah</span> lowers the barrier to reproducible biodiversity data access</span></p>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<div class="footer">
+<p><a href="https://galah.ala.org.au" class="footer">galah.ala.org.au</a></p>
+</div>
+<aside class="notes">
+<p>In summary, galah lowers the barrier to reproducible biodiversity data access, supporting more robust and transparent conservation research and decision-making.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="summary-2" class="slide level2" data-menu-title="Summary 2" data-background-color="#FDEFF5" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"></h2>
+<div class="columns v-center-container-tall">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:30%;">
+<p><img data-src="images/logo_galah.png"></p>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column pink" style="width:55%;">
+<p><span class="code">galah</span> lowers the barrier to reproducible biodiversity data access</p>
+<ul>
+<li class="fragment"><p>Spatial, temporal, and taxonomic filters enable precise and repeatable queries</p></li>
+<li class="fragment"><p>DOIs with downloads provide ways to link data directly to analyses</p></li>
+<li class="fragment"><p>Implementation in R and Python allows consistent workflows regardless of computational background</p></li>
+</ul>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<div class="footer">
+<p><a href="https://galah.ala.org.au" class="footer">galah.ala.org.au</a></p>
+</div>
+<aside class="notes">
+<p>It allows users to transparently apply spatial, temporal, and taxonomic filters, enabling precise and repeatable queries. It allows users to generate DOIs with downloads, linking analyses directly to datasets. And it’s implemented in both R and Python, allowing users from different computational backgrounds to adopt consistent workflows.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="final" class="slide level2" data-menu-title="Final" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
+<h2></h2>
+<div class="column" style="width:65%;">
+<p><span class="final"><br><br> <strong>Shandiya Balasubramaniam</strong> <br> Decision Support Program Lead <br> Atlas of Living Australia <br> <i class="fa-solid fa-envelope" aria-label="envelope"></i> shandiya.balasubramaniam@csiro.au <br> <i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span> <br> <i class="fa-brands fa-github" aria-label="github"></i> shandiya</span></p>
+</div><div class="column" style="width:35%;">
+<p><span class="final absolute" style="right: 280px; height: 400px; "><br><br> Slides: <br> <span class="link-text"><a href="https://shandiya.quarto.pub/iccb2025/">slug-here.share.connect.posit.cloud</a></span> <br> <img data-src="images/qr_code.png"></span> <br></p>
+</div></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,224 @@
+## {#EDA data-menu-title="EDA" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
+
+[Exploratory data analysis]{.section-break}
+
+::: notes
+This is the sort of introductory thing that you do with data when you're first looking at it—filtering out different elements, or grouping and faceting to explore different aspects of the data. 
+:::
+
+## Summary of counts {#counts data-menu-title="atlas_counts()"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(galah)
+galah_config(atlas = "GBIF",
+             email = Sys.getenv("GBIF_EMAIL"),
+             username = Sys.getenv("GBIF_USERNAME"),
+             password = Sys.getenv("GBIF_PWD"),
+             verbose = FALSE)
+
+# penguin_occ <- galah_call() |>
+#   identify("eudyptula minor") |>
+#   filter(country == "NZ",
+#          year >= 2020) |>
+#   select(year,
+#          stateProvince,
+#          decimalLatitude,
+#          decimalLongitude) |>
+#   atlas_occurrences(mint_doi = TRUE)
+# 
+# readr::write_csv(penguin_occ, "data/penguin_occ.csv")
+# readr::write_csv(tibble::tibble(penguin_doi = attributes(penguin_occ)$doi),
+#                  "data/penguin_doi.csv")
+
+doi <- readr::read_csv("data/penguin_doi.csv") |> 
+  dplyr::pull(penguin_doi)
+
+penguin_occ <- galah_call() |>
+  filter(doi == doi) |>
+  atlas_occurrences()
+
+```
+
+### R
+```{r}
+#| echo: true
+#| code-line-numbers: "|1-2|4|5|"
+#| output-location: column-fragment
+
+library(galah)
+galah_config(atlas = "GBIF")
+
+galah_call() |>
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+import galah
+galah.galah_config(atlas = "GBIF")
+
+galah.atlas_counts()
+
+```
+:::
+:::
+:::
+
+::: notes
+galah is implemented in both R and python; I'll focus on the R here but if you prefer working in python, you can switch tabs to look at the code. The slides are available online. 
+
+We start by loading the package, and the default setting is to query the Atlas of Living Australia. We'll change this to query GBIF instead in galah_config.
+
+The first line of every query starts with galah_call(), which creates a data request, and then we specify what we want - in this case, counts
+
+And just like that, we're told that GBIF has just under 4 billion records. But we're not usually after everything, everywhere, all at once, so we'll add a few more filters to this. 
+:::
+
+
+## Taxonomic filters {#identify data-menu-title="identify()"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| code-line-numbers: "|5|"
+#| output-location: column-fragment
+
+library(galah)
+galah_config(atlas = "GBIF")
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+import galah
+galah.galah_config(atlas = "GBIF")
+
+galah.atlas_counts(taxa = "eudyptula minor")
+
+```
+:::
+![](images/penguin_single.png){.absolute bottom="70px" right="100px" height="175px"}
+:::
+:::
+
+::: notes
+We can add a taxonomic filter using identify()—here I've got the scientific name for kororā little penguin. About half a million records in GBIF. 
+:::
+
+
+## Spatial and temporal filters {#filter data-menu-title="filter()"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| code-line-numbers: "|6-7|"
+#| output-location: column-fragment
+
+library(galah)
+galah_config(atlas = "GBIF")
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+import galah
+galah.galah_config(atlas = "GBIF")
+
+galah.atlas_counts(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", "country = NZ"]
+)
+
+```
+:::
+![](images/penguins_three.png){.absolute bottom="0px" right="100px" height="310px"}
+:::
+:::
+
+::: {.notes}
+We can also add spatial and temporal filters to make this even more specific. I've now restricted it to records from Aotearoa New Zealand since 2020. 9,000-odd records. But we can get even more granular...
+:::
+
+
+## Grouped counts {#group data-menu-title="group_by()"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| code-line-numbers: "|8|"
+#| output-location: column-fragment
+
+library(galah)
+galah_config(atlas = "GBIF")
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  group_by(year, stateProvince) |> 
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+import galah
+galah.galah_config(atlas = "GBIF")
+
+galah.atlas_counts(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", "country = NZ"],
+    group_by=["year","datasetName"]
+)
+
+```
+:::
+![](images/penguin_flappy.png){.absolute bottom="50px" left="100px" height="175px"}
+:::
+:::
+
+::: {.notes}
+... we can facet this by state or province and year—using group_by, we now have counts of kororā for each year since 2020 and in each state or province in Aotearoa. 
+:::

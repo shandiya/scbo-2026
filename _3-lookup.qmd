@@ -1,0 +1,210 @@
+## {#lookup-functions data-menu-title="Lookup functions" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
+
+[Lookup functions]{.section-break}
+
+::: notes
+In this last section, I'll describe a couple of lookup functions that are included in galah. Living atlases store a huge amount of information, above and beyond the occurrence records that everybody's familiar with. 
+:::
+
+
+## Lookup: [show_all(), search_all()]{.code .smaller}{#show-and-search data-menu-title="Show and search"}
+
+::: {.columns .v-center-container}
+::: {.column width="50%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| eval: false
+
+galah_call() |> 
+  identify("eudyptula minor") |> 
+  filter(country == "NZ",
+         year >= 2020) |> 
+  group_by(year, stateProvince) |> 
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.atlas_counts(
+    taxa="eudyptula minor",
+    filters=["year >= 2020", "country = NZ"],
+    group_by=["year","datasetName"]
+)
+
+```
+:::
+:::
+:::
+
+::: notes
+One way to explore this information is using the show_all() and search_all() lookup functions in galah. They both do what the names suggest: search_all() searches for specific options, and show_all() shows all the available options. 
+
+I'll explain using this example from earlier. Looking at this, it's pretty easy to figure out what the filters are doing: country = NZ is self explanatory, stateProvince is exactly what it sounds like, a list of states and provinces. But when you're putting this together, how would you know that country should be specified using the two letter codes instead of spelling out the whole word? How do you know that the field stateProvince is called stateProvince? This is where the lookup functions come in.
+:::
+
+## How many fields could there possibly be? {#show-all-fields data-menu-title="show_all(fields)"}
+
+::: {.columns .v-center-container}
+::: {.column width="50%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| output-location: fragment
+
+show_all(fields)
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.show_all(fields=True)
+```
+:::
+:::
+:::
+
+::: notes
+When you're first getting started, it can be useful to run show_all(fields). This gives you the complete list of fields, so you can get a sense of the sorts of filters that you can apply. So fields like year and stateProvince, which we used in the earlier example, will show up on this list. 
+:::
+
+
+## What's that field called again? {#search-fields data-menu-title="search_fields()"}
+
+::: {.columns .v-center-container}
+::: {.column width="50%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| output-location: fragment
+
+search_fields("state")
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.search_all(fields='state')
+```
+:::
+:::
+:::
+
+::: notes
+If you already have a sense of what you're after, you can run a search function instead. Previously we grouped by states and provinces. To find out what that field is called, we can tell galah that we want to search for this term in all the fields, and galah outputs all the possible matches to your search term.
+:::
+
+
+## What's in a name? {#search-taxa data-menu-title="search_taxa()"}
+
+::: {.columns .v-center-container}
+::: {.column width="50%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| output-location: fragment
+
+search_taxa("Eudyptula minor")
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.search_taxa(taxa='')
+```
+:::
+![](images/penguin_flappy_left.png){.absolute bottom="50px" right="100px" height="175px"}
+:::
+:::
+
+::: notes
+search_taxa allows you to check that a taxonomic name is correct before you try to download data. This is often a useful check to run beforehand because taxonomy is constantly being updated, and what you think something is called might not be the same name GBIF uses for it. 
+:::
+
+
+## Combine search_* and show_* {#combined data-menu-title="Combined"}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset}
+
+### R
+```{r}
+#| echo: true
+#| output-location: column-fragment
+
+search_fields("basisOfRecord") |> 
+  show_values()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.search_values(field='basisOfRecord',value='OBS')
+```
+:::
+:::  
+:::
+
+::: notes
+And lastly, these functions can be used in combination, to search for a field name and then show all the possible values within that field. GBIF stores information about types of observations in a field named basisOfRecord - we can search for that field and show all the possible values within.
+:::
+
+## Combine search_* and show_* {#combined2 data-menu-title="basisOfRecord" .narrow-output}
+
+::: {.columns .v-center-container}
+::: {.column width="100%"}
+::: {.panel-tabset} 
+
+### R
+```{r}
+#| echo: true
+#| output-location: column-fragment
+
+galah_call() |> 
+  galah_filter(basisOfRecord == "PRESERVED_SPECIMEN") |> 
+  atlas_counts()
+
+```
+
+### Python
+```{python}
+#| echo: true
+#| eval: false
+
+galah.atlas_counts(
+    filters=["basisOfRecord = PRESERVED_SPECIMEN"]
+)
+
+```
+:::
+:::
+:::
+
+::: notes
+This information can then be used in a filter, in exactly the same way as we would apply any other filter. 
+:::

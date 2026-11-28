@@ -1,0 +1,162 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+// fonts
+$font-family-monospace: 'Fira Code', monospace;
+$font-family: 'League Spartan', sans-serif;
+$font-family: 'Libre Baskerville', serif;
+$code-block-font-size: 0.6em;
+
+// colours
+$body-bg: #fffaf3;
+$body-color: #424242;
+$link-color: #7E98A8;
+$code-block-bg: $body-bg;
+$code-block-border-color: $body-bg;
+$tabset-border-color: $body-color;
+
+
+/*-- scss:rules --*/
+
+.reveal .title {
+  font-family: 'League Spartan', sans-serif;
+  color: #DDE9EF;
+  font-size: 1.8em;
+  font-weight: 200;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  text-align: left;
+}
+
+.reveal .subtitle {
+  font-family: 'League Spartan', sans-serif;
+  color: #E9F1F5;
+  font-size: 1.2em;
+  font-weight: 200;
+  position: absolute;
+  top: 225px;
+  left: 20px;
+  text-align: left;
+}
+
+.reveal .acknowledgement {
+  font-family: 'League Spartan', sans-serif;
+  color: #F5F9FA;
+  font-weight: 100;
+  font-size: 1.3em;
+  font-style: italic;
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 120px;
+  text-align: justify;
+}
+
+.reveal .footer {
+  font-family: 'Fira Code', monospace;
+  font-weight: 200;
+  font-size: 0.5em;
+}
+
+.reveal .code {
+  font-family: 'Fira Code', monospace;
+  font-weight: 200;
+  font-size: 0.8em;
+}
+
+.reveal h2 {
+  font-family: 'League Spartan', sans-serif;
+  color: #A47823;
+  font-size: 2.2em;
+  font-weight: 100;
+}
+
+.reveal .section-break {
+  font-family: 'Libre Baskerville', serif;
+  color: #DDE9EF;
+  font-weight: 700;
+  font-size: 1.8em;
+  position: absolute;
+  top: 300px;
+  left: 20px;
+  text-align: left;
+}
+
+.reveal .pink {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 200;
+  font-size: 1.3em;
+  color: #ce2070;
+}
+
+.v-center-container {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 60%;
+}
+
+.v-center-container-tall {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 90%;
+}
+
+.reveal pre code {
+  color: lighten($body-color, 10%);
+}
+
+.reveal .final {
+  font-family: 'League Spartan', sans-serif;
+  color: #F5F9FA;
+  font-weight: 200;
+  font-size: 1em;
+}
+
+.reveal .links {
+  font-family: 'Fira Code', monospace;
+  font-weight: 200;
+  font-size: 1.5em;
+  position: absolute;
+  top: 150px;
+}
+
+.panel-tabset-tabby {
+  border-color: $body-bg !important;
+}
+
+.panel-tabset-tabby a {
+  color: $body-bg;
+  font-family: 'Fira Code', monospace;
+  font-weight: 400;
+  font-size: 0.7em;
+  background-color: $link-color;
+  border-radius: 15px 15px 0 0;
+  border-bottom-color: $body-color;
+}
+
+.panel-tabset [role=tab][aria-selected=true] {
+  background-color: $body-color;  
+  border-bottom-color: $body-color;
+}
+
+.wide-output .column:first-child {
+  width: 40% !important;
+}
+
+.wide-output .column:last-child {
+  width: 60% !important;
+}
+
+.narrow-output .column:first-child {
+  width: 65% !important;
+}
+
+.narrow-output .column:last-child {
+  width: 35% !important;
+}
