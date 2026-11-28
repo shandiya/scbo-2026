@@ -131,7 +131,7 @@ search_taxa("Eudyptula minor")
 #| echo: true
 #| eval: false
 
-galah.search_taxa(taxa='')
+galah.search_taxa(taxa='Eudyptula minor')
 ```
 :::
 ![](images/penguin_flappy_left.png){.absolute bottom="50px" right="100px" height="175px"}
