@@ -43,6 +43,17 @@ $tabset-border-color: $body-color;
   text-align: left;
 }
 
+.reveal .socials {
+  font-family: 'League Spartan', sans-serif;
+  color: #E9F1F5;
+  font-size: 1em;
+  font-weight: 200;
+  position: absolute;
+  top: 290px;
+  left: 20px;
+  text-align: left;
+}
+
 .reveal .acknowledgement {
   font-family: 'League Spartan', sans-serif;
   color: #F5F9FA;
@@ -93,6 +104,12 @@ $tabset-border-color: $body-color;
   color: #ce2070;
 }
 
+.reveal .link-text {
+  font-family: 'Fira Code', monospace;
+  font-weight: 200;
+  font-size: 0.75em;
+}
+
 .v-center-container {
   display: flex !important;
   justify-content: center;
@@ -111,19 +128,26 @@ $tabset-border-color: $body-color;
   color: lighten($body-color, 10%);
 }
 
-.reveal .final {
+.reveal .final-left {
   font-family: 'League Spartan', sans-serif;
   color: #F5F9FA;
   font-weight: 200;
-  font-size: 1em;
+  font-size: 1.1em;
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  text-align: left;
 }
 
-.reveal .links {
-  font-family: 'Fira Code', monospace;
+.reveal .final-right {
+  font-family: 'League Spartan', sans-serif;
+  color: #F5F9FA;
   font-weight: 200;
-  font-size: 1.5em;
+  font-size: 1.1em;
   position: absolute;
-  top: 150px;
+  top: 250px;
+  right: 20px;
+  text-align: right;
 }
 
 .panel-tabset-tabby {

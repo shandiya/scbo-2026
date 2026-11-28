@@ -53,6 +53,7 @@ galah.atlas_occurrences(
 
 ```
 :::
+![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
 :::
 
 . . . 
@@ -67,7 +68,6 @@ penguin_occ |>
   print()
 
 ```
-![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
 :::
 
 ::: notes
@@ -129,6 +129,7 @@ galah.atlas_occurrences(
 
 ```
 :::
+![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
 :::
 
 . . . 
@@ -147,7 +148,6 @@ penguin_occ |>
   print()
 
 ```
-![](images/penguins_wide.png){.absolute bottom="0px" right="700px" height="280px"}
 :::
 
 ::: notes

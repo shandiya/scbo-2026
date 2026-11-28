@@ -102,7 +102,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-cbbea02dd00ecefed7c6e2d290d654da.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-bca69094ee71987b4ff71d72e5dde41d.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -202,8 +202,8 @@
 
 <section id="title" class="slide level2" data-menu-title="Title" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
 <h2></h2>
-<p><span class="title">Accessing biodiversity data from the GBIF <br> node network using <span class="code" data-font-size="0.5em;">galah</span></span> <span class="subtitle">Shandiya Balasubramaniam <br> <i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span></span></p>
-<p><img data-src="images/title.png" class="absolute" style="bottom: 0px; right: 0px; "> <img data-src="images/logo_white.png" class="absolute" style="top: 350px; left: 0px; width: 30%; "></p>
+<p><span class="title">Accessing biodiversity data from the GBIF <br> node network using <span class="code">galah</span></span> <span class="subtitle">Shandiya Balasubramaniam</span> <span class="socials"><i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span></span></p>
+<p><img data-src="images/title.png" class="absolute" style="bottom: 0px; right: 0px; "> <img data-src="images/logo_white.png" class="absolute" style="top: 340px; left: 0px; width: 25%; "></p>
 </section>
 <section id="acknowledgement" class="slide level2" data-menu-title="Acknowledgement" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
 <h2></h2>
@@ -347,7 +347,7 @@
 <pre><code># A tibble: 1 × 1
        count
        &lt;dbl&gt;
-1 3910806774</code></pre>
+1 3910806777</code></pre>
 </div>
 </div></div>
 </div>
@@ -611,6 +611,7 @@
 </div>
 </div>
 </div>
+<p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p>
 </div><div class="fragment"><div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 9,502 × 50
@@ -634,7 +635,7 @@
 #   publishingOrgKey &lt;chr&gt;, decimalLatitude &lt;dbl&gt;, decimalLongitude &lt;dbl&gt;,
 #   coordinateUncertaintyInMeters &lt;dbl&gt;, coordinatePrecision &lt;lgl&gt;, …</code></pre>
 </div>
-</div><p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p></div>
+</div></div>
 </div>
 <aside class="notes">
 <p>We can do this by making just two changes to the code we’ve already written. Firstly, GBIF requires you to have an account with them and to login before you can download records - this is true even if you’re using the website. You can add these credentials to galah_config, and the second change is to switch from atlas_counts to atlas_occurrences. The output is a bit truncated, but if you look at the top line here it’s returned 9,000-off rows and 50 columns.</p>
@@ -698,6 +699,7 @@
 </div>
 </div>
 </div>
+<p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p>
 </div><div class="fragment"><div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 9,502 × 4
@@ -715,7 +717,7 @@
 10  2026 Wellington              -41.3             175.
 # ℹ 9,492 more rows</code></pre>
 </div>
-</div><p><img data-src="images/penguins_wide.png" class="absolute" style="bottom: 0px; right: 700px; height: 280px; "></p></div>
+</div></div>
 </div>
 <aside class="notes">
 <p>It’s often not necessary to download everything - 50 columns is a lot of information! select() lets you choose which fields are included in the download. Here, I’ve asked for just the year, state/province, and spatial coordinates.</p>
@@ -1051,7 +1053,7 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 <section id="search-fields" class="slide level2" data-menu-title="search_fields()">
 <h2>What’s that field called again?</h2>
 <div class="columns v-center-container">
-<div class="column" style="width:50%;">
+<div class="column" style="width:100%;">
 <div class="panel-tabset">
 <ul id="tabset-12" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-12-1">R</a></li><li><a href="#tabset-12-2">Python</a></li></ul>
 <div class="tab-content">
@@ -1093,7 +1095,7 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 <section id="search-taxa" class="slide level2" data-menu-title="search_taxa()">
 <h2>What’s in a name?</h2>
 <div class="columns v-center-container">
-<div class="column" style="width:50%;">
+<div class="column" style="width:100%;">
 <div class="panel-tabset">
 <ul id="tabset-13" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-13-1">R</a></li><li><a href="#tabset-13-2">Python</a></li></ul>
 <div class="tab-content">
@@ -1114,7 +1116,7 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 </div>
 <div id="tabset-13-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_taxa(taxa<span class="op">=</span><span class="st">''</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_taxa(taxa<span class="op">=</span><span class="st">'Eudyptula minor'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1166,7 +1168,9 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 </div>
 <div id="tabset-14-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_values(field<span class="op">=</span><span class="st">'basisOfRecord'</span>,value<span class="op">=</span><span class="st">'OBS'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>galah.search_values(</span>
+<span id="cb39-2"><a href="" aria-hidden="true" tabindex="-1"></a>  field<span class="op">=</span><span class="st">'basisOfRecord'</span>,value<span class="op">=</span><span class="st">'OBS'</span></span>
+<span id="cb39-3"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1204,7 +1208,7 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 <pre><code># A tibble: 1 × 1
       count
       &lt;int&gt;
-1 289786839</code></pre>
+1 289786842</code></pre>
 </div>
 </div></div>
 </div>
@@ -1301,10 +1305,15 @@ from the GBIF Node Network_. R package version 2.4.0 doi:
 </section>
 <section id="final" class="slide level2" data-menu-title="Final" data-background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)">
 <h2></h2>
-<div class="column" style="width:65%;">
-<p><span class="final"><br><br> <strong>Shandiya Balasubramaniam</strong> <br> Decision Support Program Lead <br> Atlas of Living Australia <br> <i class="fa-solid fa-envelope" aria-label="envelope"></i> shandiya.balasubramaniam@csiro.au <br> <i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span> <br> <i class="fa-brands fa-github" aria-label="github"></i> shandiya</span></p>
-</div><div class="column" style="width:35%;">
-<p><span class="final absolute" style="right: 280px; height: 400px; "><br><br> Slides: <br> <span class="link-text"><a href="https://shandiya.quarto.pub/iccb2025/">slug-here.share.connect.posit.cloud</a></span> <br> <img data-src="images/qr_code.png"></span> <br></p>
+<div class="column final-left" style="width:45%;">
+<p><strong>Shandiya Balasubramaniam</strong><br>
+Decision Support Program Lead<br>
+Atlas of Living Australia<br>
+<i class="fa-solid fa-envelope" aria-label="envelope"></i> shandiya.balasubramaniam@csiro.au<br>
+<i class="fa-brands fa-bluesky" aria-label="bluesky"></i> <span class="citation" data-cites="shandiya.bsky.social">@shandiya.bsky.social</span><br>
+<i class="fa-brands fa-github" aria-label="github"></i> shandiya</p>
+</div><div class="column final-right" style="width:55%;">
+<p><strong>Slides:</strong> <span class="absolute" style="right: 0px; height: 400px; "><img data-src="images/qr_code.png"></span> <br><br><br><br><br><br><br><br><span class="link-text"><a href="https://shandiya-scbo-2026.share.connect.posit.cloud/">shandiya-scbo-2026.share.connect.posit.cloud</a></span></p>
 </div></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">

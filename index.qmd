@@ -14,10 +14,10 @@ editor: visual
 
 ##  {#title data-menu-title="Title" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
-[Accessing biodiversity data from the GBIF <br> node network using [galah]{.code font-size=0.5em;}]{.title} [Shandiya Balasubramaniam <br> {{< fa brands bluesky >}} @shandiya.bsky.social]{.subtitle}
+[Accessing biodiversity data from the GBIF <br> node network using [galah]{.code}]{.title} [Shandiya Balasubramaniam]{.subtitle} [{{< fa brands bluesky >}} @shandiya.bsky.social]{.socials}
 
 ![](images/title.png){.absolute bottom="0" right="0"}
-![](images/logo_white.png){.absolute left="0" top="350" width="30%"}
+![](images/logo_white.png){.absolute left="0" top="340" width="25%"}
 
 
 ##  {#acknowledgement data-menu-title="Acknowledgement"  background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
@@ -115,7 +115,6 @@ I'm going to talk about using galah for exploratory analysis of GBIF data, downl
 
 {{< include _3-lookup.qmd >}}
 
-
 ##  {#summary-1 data-menu-title="Summary 1" background-color="#FDEFF5" auto-animate=true}
 
 ::: {.columns .v-center-container-tall}
@@ -184,10 +183,17 @@ It allows users to transparently apply spatial, temporal, and taxonomic filters,
 
 ##  {#final data-menu-title="Final" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
-::: {.column width="65%"}
-[<br><br> **Shandiya Balasubramaniam** <br> Decision Support Program Lead <br> Atlas of Living Australia <br> {{< fa envelope >}} shandiya.balasubramaniam\@csiro.au <br> {{< fa brands bluesky >}} @shandiya.bsky.social <br> {{< fa brands github >}} shandiya]{.final}
+::: {.column width="45%" .final-left}
+**Shandiya Balasubramaniam**  
+Decision Support Program Lead  
+Atlas of Living Australia  
+{{< fa envelope >}} shandiya.balasubramaniam\@csiro.au  
+{{< fa brands bluesky >}} @shandiya.bsky.social  
+{{< fa brands github >}} shandiya
 :::
 
-::: {.column width="35%"}
-[<br><br> Slides: <br> [[slug-here.share.connect.posit.cloud](https://shandiya.quarto.pub/iccb2025/)]{.link-text} <br> ![](images/qr_code.png)]{.final .absolute right="280" height="400"} <br>
+::: {.column width="55%" .final-right}
+**Slides:**
+[![](images/qr_code.png)]{.absolute right="0" height="400"} 
+<br><br><br><br><br><br><br><br>[[shandiya-scbo-2026.share.connect.posit.cloud](https://shandiya-scbo-2026.share.connect.posit.cloud/)]{.link-text}
 :::

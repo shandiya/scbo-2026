@@ -83,7 +83,7 @@ When you're first getting started, it can be useful to run show_all(fields). Thi
 ## What's that field called again? {#search-fields data-menu-title="search_fields()"}
 
 ::: {.columns .v-center-container}
-::: {.column width="50%"}
+::: {.column width="100%"}
 ::: {.panel-tabset}
 
 ### R
@@ -114,7 +114,7 @@ If you already have a sense of what you're after, you can run a search function 
 ## What's in a name? {#search-taxa data-menu-title="search_taxa()"}
 
 ::: {.columns .v-center-container}
-::: {.column width="50%"}
+::: {.column width="100%"}
 ::: {.panel-tabset}
 
 ### R
@@ -152,7 +152,7 @@ search_taxa allows you to check that a taxonomic name is correct before you try 
 ### R
 ```{r}
 #| echo: true
-#| output-location: column-fragment
+#| output-location: column-fragment  
 
 search_fields("basisOfRecord") |> 
   show_values()
@@ -164,7 +164,9 @@ search_fields("basisOfRecord") |>
 #| echo: true
 #| eval: false
 
-galah.search_values(field='basisOfRecord',value='OBS')
+galah.search_values(
+  field='basisOfRecord',value='OBS'
+  )
 ```
 :::
 :::  
