@@ -45,7 +45,6 @@ galah.atlas_counts(
 
 ::: notes
 One way to explore this information is using the show_all() and search_all() lookup functions in galah. They both do what the names suggest: search_all() searches for specific options, and show_all() shows all the available options. 
-
 I'll explain using this example from earlier. Looking at this, it's pretty easy to figure out what the filters are doing: country = NZ is self explanatory, stateProvince is exactly what it sounds like, a list of states and provinces. But when you're putting this together, how would you know that country should be specified using the two letter codes instead of spelling out the whole word? How do you know that the field stateProvince is called stateProvince? This is where the lookup functions come in.
 :::
 
@@ -107,7 +106,7 @@ galah.search_all(fields='state')
 :::
 
 ::: notes
-If you already have a sense of what you're after, you can run a search function instead. Previously we grouped by states and provinces. To find out what that field is called, we can tell galah that we want to search for this term in all the fields, and galah outputs all the possible matches to your search term.
+If you already have a sense of what you're after, you can run a search function instead. Previously we grouped by states and provinces. To find out what that field is called, we can tell galah that we want to search for this term across all fields, and galah outputs all the possible matches to your search term.
 :::
 
 

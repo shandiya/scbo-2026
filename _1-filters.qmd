@@ -3,7 +3,7 @@
 [Exploratory data analysis]{.section-break}
 
 ::: notes
-This is the sort of introductory thing that you do with data when you're first looking at it—filtering out different elements, or grouping and faceting to explore different aspects of the data. 
+Here I'm referring to the sort of thing that you do when you first start looking at data - filtering out things, grouping and facetting to look at different combinations. 
 :::
 
 ## Summary of counts {#counts data-menu-title="atlas_counts()"}
@@ -76,12 +76,9 @@ galah.atlas_counts()
 :::
 
 ::: notes
-galah is implemented in both R and python; I'll focus on the R here but if you prefer working in python, you can switch tabs to look at the code. The slides are available online. 
-
-We start by loading the package, and the default setting is to query the Atlas of Living Australia. We'll change this to query GBIF instead in galah_config.
-
-The first line of every query starts with galah_call(), which creates a data request, and then we specify what we want - in this case, counts
-
+galah is implemented in both R and python; I'll focus on R here but if you prefer working in python, you can switch tabs to look at the code. The slides are available online. 
+We start by loading the package, and the default setting is to query the Atlas of Living Australia. We'll change this to GBIF instead in the config functino.
+The first line of every query starts with galah_call(), which creates a data request, and then we can specify what we want - in this case, counts.
 And just like that, we're told that GBIF has just under 4 billion records. But we're not usually after everything, everywhere, all at once, so we'll add a few more filters to this. 
 :::
 

@@ -42,7 +42,7 @@ A theme that's run through the session today is the importance of accessible bio
 [Open data *and* code]{.section-break}
 
 ::: notes
-Open data is a critical step towards making research more transparent and reproducible, but it’s not enough to ensure best practice. Without access to the code used to process data, and the ability to link specific datasets to analyses, reproducing results remains difficult and is often impossible. And this is especially important for projects that are maintained on an ongoing basis or will potentially be scaled over time. 
+While open data is a critical step towards making research more transparent and reproducible, it’s not enough to ensure best practice. Without access to the code used to process data, and the ability to link specific datasets to analyses, reproducing results is difficult and often impossible. And this is especially important for projects that are maintained on an ongoing basis or will potentially be scaled over time. 
 :::
 
 
@@ -72,7 +72,7 @@ Open data is a critical step towards making research more transparent and reprod
 :::
 
 ::: notes
-Today I'd like to talk to you about galah, which was built to address these issues. galah is a software package that acts as a programmatic interface to the biodiversity data hosted by GBIF and other living atlases. It currently interfaces with 10 institutions, and for today I'll just be focussing on GBIF. 
+Today I'd like to talk to you about galah, which was built to address these issues. galah is a open software package that acts as a programmatic interface to the biodiversity data hosted by GBIF and other living atlases. It currently interfaces with 10 institutions, and for today I'll just be focusing on GBIF. 
 :::
 
 
@@ -177,7 +177,7 @@ In summary, galah lowers the barrier to reproducible biodiversity data access, s
 :::
 
 ::: notes
-It allows users to transparently apply spatial, temporal, and taxonomic filters, enabling precise and repeatable queries. It allows users to generate DOIs with downloads, linking analyses directly to datasets. And it's implemented in both R and Python, allowing users from different computational backgrounds to adopt consistent workflows.
+It allows you to transparently apply spatial, temporal, and taxonomic filters, enabling precise and repeatable queries. You can generate DOIs with downloads, linking analyses directly to datasets. And it's implemented in both R and Python, allowing users from different computational backgrounds to adopt consistent workflows.
 :::
 
 

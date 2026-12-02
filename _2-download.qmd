@@ -71,7 +71,7 @@ penguin_occ |>
 :::
 
 ::: notes
-We can do this by making just two changes to the code we've already written. Firstly, GBIF requires you to have an account with them and to login before you can download records - this is true even if you're using the website. You can add these credentials to galah_config, and the second change is to switch from atlas_counts to atlas_occurrences. The output is a bit truncated, but if you look at the top line here it's returned 9,000-off rows and 50 columns.
+We can do this by making just two changes to the code we've already written. Firstly, GBIF requires you to have an account with them and to login before you can download records - this is true even if you're using the website. You can add these credentials to galah_config, and the second change is to switch from atlas_counts to atlas_occurrences. The output is a bit truncated, but if you look at the top line here it's returned 9,000-odd rows and 50 columns.
 :::
 
 
@@ -152,7 +152,6 @@ penguin_occ |>
 
 ::: notes
 It's often not necessary to download everything - 50 columns is a lot of information! select() lets you choose which fields are included in the download. Here, I've asked for just the year, state/province, and spatial coordinates. 
-
 One of the key reasons to use galah is reproducibility. Having this code is a great first step towards that, because anyone can take this and re-run it. 
 :::
 
