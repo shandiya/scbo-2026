@@ -14,15 +14,13 @@ editor: visual
 
 ##  {#title data-menu-title="Title" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
-[Accessing biodiversity data from the GBIF <br> node network using [galah]{.code}]{.title} [Shandiya Balasubramaniam]{.subtitle} [{{< fa brands bluesky >}} @shandiya.bsky.social]{.socials}
+[Accessing biodiversity data from the GBIF <br> node network using ]{.title}[galah]{.code} [Shandiya Balasubramaniam]{.subtitle} [{{< fa brands bluesky >}} @shandiya.bsky.social]{.socials}
 
-![](images/title.png){.absolute bottom="0" right="0"}
-![](images/logo_white.png){.absolute left="0" top="340" width="25%"}
+![](images/title.png){.absolute bottom="0" right="0"} ![](images/logo_white.png){.absolute left="0" top="340" width="25%"}
 
+##  {#acknowledgement data-menu-title="Acknowledgement" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
-##  {#acknowledgement data-menu-title="Acknowledgement"  background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
-
-[I acknowledge the Traditional Owners of the lands on which I live and work, the Wurundjeri people of the Kulin Nation. I pay my respects to Elders past and present. I recognise the spiritual and cultural significance of land, water, and all that is in the environment to Traditional Owners, and their continuing connection to Country.]{.acknowledgement}  
+[I acknowledge the Traditional Owners of the lands on which I live and work, the Wurundjeri people of the Kulin Nation. I pay my respects to Elders past and present. I recognise the spiritual and cultural significance of land, water, and all that is in the environment to Traditional Owners, and their continuing connection to Country.]{.acknowledgement}
 
 ![](images/acknowledgement.png){.absolute bottom="10px" width="1500px"}
 
@@ -36,19 +34,17 @@ editor: visual
 A theme that's run through the session today is the importance of accessible biodiversity data for ecological, evolutionary, and conservation research. GBIF is the world's largest open biodiversity database, with just under 4 billion occurrence records derived from many different sources around the world, ranging from museum specimens collected in the 17th century to smartphone photos taken this week. All these disparate datasets are harmonised through the use of a data standard, and these data are routinely used in peer reviewed publications, reports, analyses, and policy documents.
 :::
 
-
-## {#open-data data-menu-title="Open data and code" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
+##  {#open-data data-menu-title="Open data and code" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
 [Open data *and* code]{.section-break}
 
 ::: notes
-While open data is a critical step towards making research more transparent and reproducible, it’s not enough to ensure best practice. Without access to the code used to process data, and the ability to link specific datasets to analyses, reproducing results is difficult and often impossible. And this is especially important for projects that are maintained on an ongoing basis or will potentially be scaled over time. 
+While open data is a critical step towards making research more transparent and reproducible, it’s not enough to ensure best practice. Without access to the code used to process data, and the ability to link specific datasets to analyses, reproducing results is difficult and often impossible. And this is especially important for projects that are maintained on an ongoing basis or will potentially be scaled over time.
 :::
-
 
 ##  {#galah data-menu-title="{galah}" background-color="#FDEFF5"}
 
-::: {.columns .v-center-container-tall}
+:::::::: {.columns .v-center-container-tall}
 ::: {.column width="5%"}
 :::
 
@@ -60,27 +56,24 @@ While open data is a critical step towards making research more transparent and 
 :::
 
 ::: {.column width="55%"}
-[[galah]{.code} is an interface to biodiversity data hosted by GBIF and other living atlases]{.pink}
+[galah]{.code} is an interface to biodiversity data hosted by GBIF and other living atlases
 :::
 
 ::: {.column width="5%"}
 :::
-:::
+::::::::
 
 ::: footer
 [galah.ala.org.au](https://galah.ala.org.au){.footer}
 :::
 
 ::: notes
-Today I'd like to talk to you about galah, which was built to address these issues. galah is a open software package that acts as a programmatic interface to the biodiversity data hosted by GBIF and other living atlases. It currently interfaces with 10 institutions, and for today I'll just be focusing on GBIF. 
+Today I'd like to talk to you about galah, which was built to address these issues. galah is a open software package that acts as a programmatic interface to the biodiversity data hosted by GBIF and other living atlases. It currently interfaces with 10 institutions, and for today I'll just be focusing on GBIF.
 :::
-
-
-
 
 ##  {#overview data-menu-title="Overview" background-color="#FDEFF5"}
 
-::: {.columns .v-center-container-tall}
+:::::::: {.columns .v-center-container-tall}
 ::: {.column width="5%"}
 :::
 
@@ -92,22 +85,22 @@ Today I'd like to talk to you about galah, which was built to address these issu
 :::
 
 ::: {.column width="55%"}
-[• Exploratory data analysis  
-• Reproducible downloads  
+[• Exploratory data analysis\
+• Reproducible downloads\
 • Lookup functions]{.pink}
 :::
 
 ::: {.column width="5%"}
 :::
-:::
+::::::::
 
 ::: footer
 [galah.ala.org.au](https://galah.ala.org.au){.footer}
 :::
 
 ::: notes
-I'm going to talk about using galah for exploratory analysis of GBIF data, downloading data reproducibly, and looking up other pieces of information from living atlases, beyond just occurrence records.  
-:::     
+I'm going to talk about using galah for exploratory analysis of GBIF data, downloading data reproducibly, and looking up other pieces of information from living atlases, beyond just occurrence records.
+:::
 
 {{< include _1-filters.qmd >}}
 
@@ -115,9 +108,9 @@ I'm going to talk about using galah for exploratory analysis of GBIF data, downl
 
 {{< include _3-lookup.qmd >}}
 
-##  {#summary-1 data-menu-title="Summary 1" background-color="#FDEFF5" auto-animate=true}
+##  {#summary-1 data-menu-title="Summary 1" background-color="#FDEFF5" auto-animate="true"}
 
-::: {.columns .v-center-container-tall}
+:::::::: {.columns .v-center-container-tall}
 ::: {.column width="5%"}
 :::
 
@@ -129,25 +122,24 @@ I'm going to talk about using galah for exploratory analysis of GBIF data, downl
 :::
 
 ::: {.column width="55%"}
-[[galah]{.code} lowers the barrier to reproducible biodiversity data access]{.pink}
+[galah]{.code} lowers the barrier to reproducible biodiversity data access
 :::
 
 ::: {.column width="5%"}
 :::
-:::
+::::::::
 
 ::: footer
 [galah.ala.org.au](https://galah.ala.org.au){.footer}
 :::
 
 ::: notes
-In summary, galah lowers the barrier to reproducible biodiversity data access, supporting more robust and transparent conservation research and decision-making. 
+In summary, galah lowers the barrier to reproducible biodiversity data access, supporting more robust and transparent conservation research and decision-making.
 :::
 
+##  {#summary-2 data-menu-title="Summary 2" background-color="#FDEFF5" auto-animate="true"}
 
-##  {#summary-2 data-menu-title="Summary 2" background-color="#FDEFF5" auto-animate=true}
-
-::: {.columns .v-center-container-tall}
+:::::::: {.columns .v-center-container-tall}
 ::: {.column width="5%"}
 :::
 
@@ -158,19 +150,19 @@ In summary, galah lowers the barrier to reproducible biodiversity data access, s
 ::: {.column width="5%"}
 :::
 
-::: {.column width="55%" .incremental .pink}
-[galah]{.code} lowers the barrier to reproducible biodiversity data access  
+::: {.column .incremental .pink width="55%"}
+[galah]{.code} lowers the barrier to reproducible biodiversity data access
 
-- Spatial, temporal, and taxonomic filters enable precise and repeatable queries  
+- Spatial, temporal, and taxonomic filters enable precise and repeatable queries
 
-- DOIs with downloads provide ways to link data directly to analyses  
+- DOIs with downloads provide ways to link data directly to analyses
 
-- Implementation in R and Python allows consistent workflows regardless of computational background 
+- Implementation in R and Python allows consistent workflows regardless of computational background
 :::
 
 ::: {.column width="5%"}
 :::
-:::
+::::::::
 
 ::: footer
 [galah.ala.org.au](https://galah.ala.org.au){.footer}
@@ -180,20 +172,17 @@ In summary, galah lowers the barrier to reproducible biodiversity data access, s
 It allows you to transparently apply spatial, temporal, and taxonomic filters, enabling precise and repeatable queries. You can generate DOIs with downloads, linking analyses directly to datasets. And it's implemented in both R and Python, allowing users from different computational backgrounds to adopt consistent workflows.
 :::
 
-
 ##  {#final data-menu-title="Final" background-gradient="linear-gradient(to bottom, #04395e, #1c6c97)"}
 
-::: {.column width="45%" .final-left}
-**Shandiya Balasubramaniam**  
-Decision Support Program Lead  
-Atlas of Living Australia  
-{{< fa envelope >}} shandiya.balasubramaniam\@csiro.au  
-{{< fa brands bluesky >}} @shandiya.bsky.social  
+::: {.column .final-left width="45%"}
+**Shandiya Balasubramaniam**\
+Decision Support Program Lead\
+Atlas of Living Australia\
+{{< fa envelope >}} shandiya.balasubramaniam\@csiro.au\
+{{< fa brands bluesky >}} @shandiya.bsky.social\
 {{< fa brands github >}} shandiya
 :::
 
-::: {.column width="55%" .final-right}
-**Slides:**
-[![](images/qr_code.png)]{.absolute right="0" height="400"} 
-<br><br><br><br><br><br><br><br>[[shandiya-scbo-2026.share.connect.posit.cloud](https://shandiya-scbo-2026.share.connect.posit.cloud/)]{.link-text}
+::: {.column .final-right width="55%"}
+**Slides:** [![](images/qr_code.png)]{.absolute right="0" height="400"} <br><br><br><br><br><br><br><br>[[shandiya-scbo-2026.share.connect.posit.cloud](https://shandiya-scbo-2026.share.connect.posit.cloud/)]{.link-text}
 :::
